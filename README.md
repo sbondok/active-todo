@@ -55,13 +55,13 @@
 
 ## 🚀 النشر على GitHub Pages (Deployment)
 
-تم تجهيز المشروع بالكامل للنشر بنقرة واحدة على GitHub Pages تحت اسم المستودع الجديد **`bond-todo`**:
+تم تجهيز المشروع بالكامل للنشر بنقرة واحدة على GitHub Pages تحت اسم المستودع الجديد **`active-todo`**:
 
 1. **اربط مشروعك المحلي بالمستودع الجديد على جيت هاب:**
    ```bash
    git add .
    git commit -m "feat: complete professional portfolio upgrade"
-   git remote add origin https://github.com/sbondok/bond-todo.git
+   git remote add origin https://github.com/sbondok/active-todo.git
    git push -u origin main
    ```
 2. **انشر تطبيقك مباشرة على الإنترنت:**
@@ -69,4 +69,4 @@
    npm run deploy
    ```
    *سيتوفر تطبيقك بشكل مباشر في غضون 30 ثانية على الرابط التالي:*
-   👉 **[https://sbondok.github.io/bond-todo/](https://sbondok.github.io/bond-todo/)**
+   👉 **[https://sbondok.github.io/active-todo/](https://sbondok.github.io/active-todo/)**

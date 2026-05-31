@@ -25,17 +25,28 @@
       <div class="App__wrapper">
         <!-- Premium Header -->
         <header class="Header">
-          <button class="DarkThemeToggle" aria-label="تبديل الوضع الليلي">
-            <!-- Sun SVG Icon (Visible in Dark Mode) -->
-            <svg class="ThemeIcon ThemeIcon--sun" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="24" height="24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.364l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
-            </svg>
-            <!-- Moon SVG Icon (Visible in Light Mode) -->
-            <svg class="ThemeIcon ThemeIcon--moon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="24" height="24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-            </svg>
-            <span class="DarkThemeToggle__text">الوضع الداكن</span>
-          </button>
+          <div class="Header__actions">
+            <!-- Dark Theme Toggle -->
+            <button class="DarkThemeToggle" aria-label="تبديل الوضع الليلي">
+              <!-- Sun SVG Icon (Visible in Dark Mode) -->
+              <svg class="ThemeIcon ThemeIcon--sun" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="24" height="24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.364l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+              </svg>
+              <!-- Moon SVG Icon (Visible in Light Mode) -->
+              <svg class="ThemeIcon ThemeIcon--moon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="24" height="24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+              </svg>
+              <span class="DarkThemeToggle__text">الوضع الداكن</span>
+            </button>
+            
+            <!-- Logged In Logout Button -->
+            <button class="Header__logout" id="logout-btn" aria-label="تسجيل الخروج" style="display: none;">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="18" height="18">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+              </svg>
+              <span class="Header__logoutText">خروج</span>
+            </button>
+          </div>
           
           <div class="SocialLinks">
             <a href="https://www.facebook.com/sayed.bondok.3" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
@@ -56,8 +67,37 @@
           </div>
         </header>
 
-        <!-- Glassmorphic Card Container -->
-        <section class="TodoCard">
+        <!-- Glassmorphic Auth Card Container -->
+        <section class="AuthCard" id="auth-card" style="display: none;">
+          <div class="AuthCard__header">
+            <h1 class="AuthCard__title">مرحباً بك في قائمة المهام</h1>
+            <p class="AuthCard__subtitle">سجل دخولك أو أنشئ حساباً لحفظ ومزامنة مهامك</p>
+          </div>
+
+          <div class="AuthTabs">
+            <button class="AuthTabs__btn AuthTabs__btn--active" id="tab-login" type="button">تسجيل الدخول</button>
+            <button class="AuthTabs__btn" id="tab-signup" type="button">إنشاء حساب</button>
+          </div>
+
+          <form class="AuthForm" id="auth-form">
+            <div class="AuthForm__group">
+              <label for="auth-email" class="AuthForm__label">البريد الإلكتروني</label>
+              <input type="email" id="auth-email" class="AuthForm__input" placeholder="name@example.com" required autocomplete="email" />
+            </div>
+
+            <div class="AuthForm__group">
+              <label for="auth-password" class="AuthForm__label">كلمة المرور</label>
+              <input type="password" id="auth-password" class="AuthForm__input" placeholder="••••••••" required autocomplete="current-password" />
+            </div>
+
+            <div class="AuthForm__alert" id="auth-alert" style="display: none;"></div>
+
+            <button class="AuthForm__submit" id="auth-submit-btn" type="submit">دخول</button>
+          </form>
+        </section>
+
+        <!-- Glassmorphic To-Do Card Container -->
+        <section class="TodoCard" id="todo-card" style="display: none;">
           <div class="TodoCard__header">
             <h1 class="TodoCard__title">قائمة المهام الذكية</h1>
             <p class="TodoCard__subtitle">خطط ليومك بكل سهولة وأمان</p>
@@ -84,6 +124,12 @@
                 placeholder="ما هي مهمتك التالية؟..."
                 autocomplete="off"
                 required
+              />
+              <input
+                id="task-due-date"
+                class="TaskSearchBar__date"
+                type="datetime-local"
+                title="تاريخ الاستحقاق والتنبيه (اختياري)"
               />
               <button class="TaskSearchBar__button" type="submit">إضافة</button>
             </form>

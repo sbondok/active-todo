@@ -1,24 +1,18 @@
+import { supabase } from "../utils/supabase/client";
 import {
   AppElement,
   TaskListElement,
   inputElement,
   progressFillElement,
   progressTextElement,
+  dueDateInputElement,
 } from "./elements";
 import {
-  AddTask,
-  DeleteTask,
-  EditTask,
-  FetchData,
-  InitDataOnStartup,
-  InitTaskList,
-  Key,
-  RenderEmptyState,
-  RenderTaskList,
-  SaveToDB,
+  Task,
   ToggleDarkMode,
-  ToggleTask,
   UpdateProgress,
+  RenderTaskList,
+  RenderEmptyState,
 } from "./types";
 
 // XSS Sanitizer Helper
@@ -31,29 +25,27 @@ export const escapeHTML = (str: string): string => {
     .replace(/'/g, "&#039;");
 };
 
-// Safe LocalStorage Fetcher with Default Fallbacks
-export const fetchData: FetchData = (key: Key): any => {
-  const data = localStorage.getItem(key);
-  if (!data) {
-    return key === "tasks" ? [] : false;
-  }
+// Elegant Arabic Date Formatter
+export const formatDate = (dateStr: string): string => {
   try {
-    return JSON.parse(data);
+    const date = new Date(dateStr);
+    return date.toLocaleString("ar-EG", {
+      month: "short",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+    });
   } catch (e) {
-    return key === "tasks" ? [] : false;
+    return dateStr;
   }
 };
 
-// Save helper
-export const saveToDB: SaveToDB = (key, data) => {
-  localStorage.setItem(key, JSON.stringify(data));
-};
-
-// Theme Toggle
+// Dark Mode Toggle
 export const toggleDarkMode: ToggleDarkMode = () => {
   if (!AppElement) return;
   AppElement.classList.toggle("App--isDark");
-  saveToDB("darkModeFlag", AppElement.classList.contains("App--isDark"));
+  localStorage.setItem("darkModeFlag", AppElement.classList.contains("App--isDark").toString());
 };
 
 // Real-time Progress Bar Calculation
@@ -61,7 +53,7 @@ export const updateProgress: UpdateProgress = (tasks) => {
   if (!progressFillElement || !progressTextElement) return;
   
   const total = tasks.length;
-  const completed = tasks.filter((t) => t.isCompleted).length;
+  const completed = tasks.filter((t) => t.is_completed).length;
   const percentage = total === 0 ? 0 : Math.round((completed / total) * 100);
 
   progressFillElement.style.width = `${percentage}%`;
@@ -74,26 +66,35 @@ export const renderTaskList: RenderTaskList = (tasks) => {
   
   let taskListHTML = "";
 
-  tasks.forEach((task, index) => {
+  tasks.forEach((task) => {
+    const formattedDate = task.due_date ? formatDate(task.due_date) : "";
+    
     taskListHTML += `
-    <li class="TaskList__taskContent${task.isCompleted ? " TaskList__taskContent--isActive" : ""}" data-index="${index}">
-      <div class="TaskList__checkbox" tabindex="0" role="button" aria-label="تحديد المهمة كمكتملة" data-index="${index}">
+    <li class="TaskList__taskContent${task.is_completed ? " TaskList__taskContent--isActive" : ""}" data-id="${task.id}">
+      <div class="TaskList__checkbox" tabindex="0" role="button" aria-label="تحديد المهمة كمكتملة" data-id="${task.id}" data-completed="${task.is_completed}">
         <svg class="TaskList__checkboxIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="20 6 9 17 4 12"></polyline>
         </svg>
       </div>
       <div class="TaskList__valueContent">
-        <span class="TaskList__value" tabindex="0" title="انقر مزدوجاً للتعديل" data-index="${index}">
+        <span class="TaskList__value" tabindex="0" title="انقر مزدوجاً للتعديل" data-id="${task.id}">
           ${escapeHTML(task.value)}
         </span>
+        ${task.due_date ? `
+        <span class="TaskList__dueDate" title="تاريخ الاستحقاق والتنبيه">
+          <svg class="TaskList__clockIcon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="12" height="12">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          ${formattedDate}
+        </span>` : ""}
       </div>
       <div class="TaskList__actions">
-        <button class="TaskList__actionBtn TaskList__actionBtn--edit" data-index="${index}" aria-label="تعديل المهمة">
+        <button class="TaskList__actionBtn TaskList__actionBtn--edit" data-id="${task.id}" aria-label="تعديل المهمة">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
           </svg>
         </button>
-        <button class="TaskList__actionBtn TaskList__actionBtn--delete" data-index="${index}" aria-label="حذف المهمة">
+        <button class="TaskList__actionBtn TaskList__actionBtn--delete" data-id="${task.id}" aria-label="حذف المهمة">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
           </svg>
@@ -105,7 +106,9 @@ export const renderTaskList: RenderTaskList = (tasks) => {
   TaskListElement.innerHTML = taskListHTML;
   if (inputElement) {
     inputElement.value = "";
-    inputElement.focus();
+  }
+  if (dueDateInputElement) {
+    dueDateInputElement.value = "";
   }
 };
 
@@ -122,8 +125,23 @@ export const renderEmptyState: RenderEmptyState = () => {
     </li>`;
 };
 
-// Initialize or Render tasks list and calculate progress
-export const initTaskList: InitTaskList = (tasks) => {
+// Fetch Todos from Supabase DB
+export const fetchTodos = async (): Promise<Task[]> => {
+  const { data, error } = await supabase
+    .from("todos")
+    .select("*")
+    .order("created_at", { ascending: true });
+    
+  if (error) {
+    console.error("Error fetching todos:", error);
+    return [];
+  }
+  return data || [];
+};
+
+// Fetch, render, and update progress bar
+export const initTaskList = async () => {
+  const tasks = await fetchTodos();
   if (tasks && tasks.length) {
     renderTaskList(tasks);
   } else {
@@ -132,72 +150,91 @@ export const initTaskList: InitTaskList = (tasks) => {
   updateProgress(tasks);
 };
 
-// Add Task Logic
-export const addTask: AddTask = (e) => {
+// Add Task to Supabase DB
+export const addTask = async (e: Event) => {
   e.preventDefault();
   if (!inputElement) return;
   
   const taskValue = inputElement.value.trim();
+  const dueDate = dueDateInputElement?.value || null;
+  
   if (!taskValue) return;
 
-  const task = {
-    value: taskValue,
-    isCompleted: false,
-  };
+  const { error } = await supabase
+    .from("todos")
+    .insert({
+      value: taskValue,
+      due_date: dueDate,
+      is_completed: false,
+    });
 
-  const tasks = fetchData("tasks");
-  tasks.push(task);
-  
-  saveToDB("tasks", tasks);
-  initTaskList(tasks);
-};
-
-// Delete Task Logic with Custom Clean Flow
-export const deleteTask: DeleteTask = (index) => {
-  const answer = confirm("هل أنت متأكد من رغبتك في حذف هذه المهمة؟");
-  if (!answer) return;
-
-  const tasks = fetchData("tasks");
-  tasks.splice(index, 1);
-  
-  saveToDB("tasks", tasks);
-  initTaskList(tasks);
-};
-
-// Toggle Task Completion State
-export const toggleTask: ToggleTask = (index) => {
-  const tasks = fetchData("tasks");
-  if (!tasks[index]) return;
-
-  tasks[index].isCompleted = !tasks[index].isCompleted;
-  
-  saveToDB("tasks", tasks);
-  initTaskList(tasks);
-};
-
-// Edit Task Logic
-export const editTask: EditTask = (index, value) => {
-  const tasks = fetchData("tasks");
-  const trimmedValue = value.trim();
-  
-  if (!trimmedValue) {
-    // If user deleted the text, ask if they want to delete the task entirely
-    deleteTask(index);
+  if (error) {
+    alert("عذراً، فشل إضافة المهمة: " + error.message);
     return;
   }
 
-  tasks[index].value = trimmedValue;
-  saveToDB("tasks", tasks);
-  initTaskList(tasks);
+  await initTaskList();
 };
 
-// Startup Logic Initialization
-export const initDataOnStartup: InitDataOnStartup = () => {
-  const isDarkMode = fetchData("darkModeFlag");
+// Delete Task from Supabase DB
+export const deleteTask = async (id: string) => {
+  const answer = confirm("هل أنت متأكد من رغبتك في حذف هذه المهمة؟");
+  if (!answer) return;
+
+  const { error } = await supabase
+    .from("todos")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    alert("فشل حذف المهمة: " + error.message);
+    return;
+  }
+
+  await initTaskList();
+};
+
+// Toggle Task Completion State in Supabase DB
+export const toggleTask = async (id: string, isCompleted: boolean) => {
+  const { error } = await supabase
+    .from("todos")
+    .update({ is_completed: !isCompleted })
+    .eq("id", id);
+
+  if (error) {
+    alert("فشل تحديث حالة المهمة: " + error.message);
+    return;
+  }
+
+  await initTaskList();
+};
+
+// Edit Task in Supabase DB
+export const editTask = async (id: string, value: string) => {
+  const trimmedValue = value.trim();
+  
+  if (!trimmedValue) {
+    await deleteTask(id);
+    return;
+  }
+
+  const { error } = await supabase
+    .from("todos")
+    .update({ value: trimmedValue })
+    .eq("id", id);
+
+  if (error) {
+    alert("فشل تعديل المهمة: " + error.message);
+    return;
+  }
+
+  await initTaskList();
+};
+
+// Startup Theme Logic
+export const initDataOnStartup = () => {
+  const isDarkMode = localStorage.getItem("darkModeFlag") === "true";
   if (isDarkMode && AppElement) {
     AppElement.classList.add("App--isDark");
   }
-  
-  const tasks = fetchData("tasks");
-  initTaskList(tasks);
 };
