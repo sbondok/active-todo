@@ -8,15 +8,14 @@
     />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <meta name="description" content="تطبيق إدارة المهام اليومية الذكي والآمن - منصة المدرسة التعليمية بتصميم عصري وأداء فائق" />
-    <link rel="icon" type="image/svg+xml" href="/bond-todo/assets/favicon-25cfa58f.svg" />
+    <link rel="icon" type="image/svg+xml" href="/active-todo/assets/favicon-CRe1HtCo.svg" />
     <title>Almdrasa - Bond - To Do project</title>
     <!-- Preconnect to Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
-    
-    <script type="module" crossorigin src="/bond-todo/assets/index-2831a41d.js"></script>
-    <link rel="stylesheet" href="/bond-todo/assets/index-4eb7aa39.css">
+    <script type="module" crossorigin src="/active-todo/assets/index-DnfK8qyc.js"></script>
+    <link rel="stylesheet" crossorigin href="/active-todo/assets/index-YnTBR9Fv.css">
   </head>
   <body>
     <main class="App">
@@ -27,39 +26,79 @@
       <div class="App__wrapper">
         <!-- Premium Header -->
         <header class="Header">
-          <button class="DarkThemeToggle" aria-label="تبديل الوضع الليلي">
-            <!-- Sun SVG Icon (Visible in Dark Mode) -->
-            <svg class="ThemeIcon ThemeIcon--sun" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="24" height="24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.364l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
-            </svg>
-            <!-- Moon SVG Icon (Visible in Light Mode) -->
-            <svg class="ThemeIcon ThemeIcon--moon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="24" height="24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-            </svg>
-            <span class="DarkThemeToggle__text">الوضع الداكن</span>
-          </button>
+          <div class="Header__actions">
+            <!-- Dark Theme Toggle -->
+            <button class="DarkThemeToggle" aria-label="تبديل الوضع الليلي">
+              <!-- Sun SVG Icon (Visible in Dark Mode) -->
+              <svg class="ThemeIcon ThemeIcon--sun" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="24" height="24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.364l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+              </svg>
+              <!-- Moon SVG Icon (Visible in Light Mode) -->
+              <svg class="ThemeIcon ThemeIcon--moon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="24" height="24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+              </svg>
+              <span class="DarkThemeToggle__text">الوضع الداكن</span>
+            </button>
+            
+            <!-- Logged In Logout Button -->
+            <button class="Header__logout" id="logout-btn" aria-label="تسجيل الخروج" style="display: none;">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="18" height="18">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+              </svg>
+              <span class="Header__logoutText">خروج</span>
+            </button>
+          </div>
           
           <div class="SocialLinks">
             <a href="https://www.facebook.com/sayed.bondok.3" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-              <img class="SocialLinks__img" src="/bond-todo/assets/icon-facebook-65dd70a2.svg" alt="facebook icon" width="24" height="24" />
+              <img class="SocialLinks__img" src="data:image/svg+xml,%3csvg%20width='48'%20height='48.00004'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%3e%3ctitle%3ebackground%3c/title%3e%3crect%20fill='none'%20id='canvas_background'%20height='402'%20width='582'%20y='-1'%20x='-1'/%3e%3c/g%3e%3cg%3e%3ctitle%3eLayer%201%3c/title%3e%3cellipse%20stroke='%23000'%20ry='18.184358'%20rx='18.184358'%20id='svg_3'%20cy='23.869083'%20cx='24.293297'%20stroke-width='0'%20fill='%23fff'/%3e%3cpath%20stroke='null'%20id='svg_2'%20fill='%235F83CF'%20d='m24.007785,0.107533c-13.203538,0%20-23.900272,10.696734%20-23.900272,23.884702c0,13.203538%2010.696734,23.900272%2023.900272,23.900272c13.187968,0%2023.884702,-10.696734%2023.884702,-23.900272c0,-13.187968%20-10.696734,-23.884702%20-23.884702,-23.884702zm9.061862,13.452661c0,0%20-0.77851,-0.03114%20-3.456587,0c-2.615795,0.03114%20-2.646936,1.992987%20-2.646936,2.086408l-0.03114,4.966897l6.134663,0.124562l-0.903072,6.337075l-5.20045,0l0.068198,13.403304l-6.657666,0.002647l-0.059011,-13.37481l-5.527424,-0.03114l0.140132,-6.461637l5.449573,0l0,-4.671063c0.01557,-0.498247%200.062281,-0.996493%200.124562,-1.49474c0.140132,-1.089915%200.435966,-2.179829%200.949783,-3.160753c0.451536,-0.840791%201.074344,-1.588161%201.837285,-2.164259c0.77851,-0.591668%201.697153,-0.996493%202.646936,-1.245617c0.669519,-0.186843%201.354608,-0.311404%202.039697,-0.326974c0.887502,-0.03114%204.375229,0.077851%205.247161,0.093421l-0.155702,5.91668z'/%3e%3c/g%3e%3c/svg%3e" alt="facebook icon" width="24" height="24" />
             </a>
             <a href="https://x.com/sasatera" target="_blank" rel="noopener noreferrer" aria-label="X">
-              <img class="SocialLinks__img" src="/bond-todo/assets/icon-x-aa210517.svg" alt="x icon" width="24" height="24" />
+              <img class="SocialLinks__img" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='%23000000'%3e%3cpath%20d='M18.244%202.25h3.308l-7.227%208.26%208.502%2011.24H16.17l-5.214-6.817L4.99%2021.75H1.68l7.73-8.835L1.254%202.25H8.08l4.713%206.231zm-1.161%2017.52h1.833L7.084%204.126H5.117z'/%3e%3c/svg%3e" alt="x icon" width="24" height="24" />
             </a>
             <a href="https://www.youtube.com/terasasa" target="_blank" rel="noopener noreferrer" aria-label="Youtube">
-              <img class="SocialLinks__img" src="/bond-todo/assets/icon-youtube-c956f3ab.svg" alt="youtube icon" width="24" height="24" />
+              <img class="SocialLinks__img" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/PjwhRE9DVFlQRSBzdmcgIFBVQkxJQyAnLS8vVzNDLy9EVEQgU1ZHIDEuMS8vRU4nICAnaHR0cDovL3d3dy53My5vcmcvR3JhcGhpY3MvU1ZHLzEuMS9EVEQvc3ZnMTEuZHRkJz48c3ZnIGVuYWJsZS1iYWNrZ3JvdW5kPSJuZXcgMCAwIDQ4IDQ4IiBpZD0iTGF5ZXJfMSIgdmVyc2lvbj0iMS4xIiB2aWV3Qm94PSIwIDAgNDggNDgiIHhtbDpzcGFjZT0icHJlc2VydmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPjxjaXJjbGUgY3g9IjI0IiBjeT0iMjQiIGZpbGw9IiNDQTM3MzciIHI9IjI0Ii8+PHBhdGggZD0iTTM1LjIsMTguNWMwLTAuMSwwLTAuMi0wLjEtMC4zYzAsMCwwLTAuMSwwLTAuMWMtMC4zLTAuOS0xLjEtMS41LTIuMS0xLjVoMC4yYzAsMC0zLjktMC42LTkuMi0wLjYgIGMtNS4yLDAtOS4yLDAuNi05LjIsMC42SDE1Yy0xLDAtMS44LDAuNi0yLjEsMS41YzAsMCwwLDAuMSwwLDAuMWMwLDAuMSwwLDAuMi0wLjEsMC4zYy0wLjEsMS0wLjQsMy4xLTAuNCw1LjUgIGMwLDIuNCwwLjMsNC41LDAuNCw1LjVjMCwwLjEsMCwwLjIsMC4xLDAuM2MwLDAsMCwwLjEsMCwwLjFjMC4zLDAuOSwxLjEsMS41LDIuMSwxLjVoLTAuMmMwLDAsMy45LDAuNiw5LjIsMC42ICBjNS4yLDAsOS4yLTAuNiw5LjItMC42SDMzYzEsMCwxLjgtMC42LDIuMS0xLjVjMCwwLDAtMC4xLDAtMC4xYzAtMC4xLDAtMC4yLDAuMS0wLjNjMC4xLTEsMC40LTMuMSwwLjQtNS41ICBDMzUuNiwyMS42LDM1LjQsMTkuNSwzNS4yLDE4LjV6IE0yNy40LDI0LjVsLTQuNywzLjRDMjIuNiwyOCwyMi41LDI4LDIyLjQsMjhjLTAuMSwwLTAuMiwwLTAuMy0wLjFjLTAuMi0wLjEtMC4zLTAuMy0wLjMtMC41di02LjggIGMwLTAuMiwwLjEtMC40LDAuMy0wLjVjMC4yLTAuMSwwLjQtMC4xLDAuNiwwbDQuNywzLjRjMC4xLDAuMSwwLjIsMC4zLDAuMiwwLjVDMjcuNywyNC4yLDI3LjYsMjQuNCwyNy40LDI0LjV6IiBmaWxsPSIjRkZGRkZGIi8+PC9zdmc+" alt="youtube icon" width="24" height="24" />
             </a>
             <a href="https://github.com/sbondok" target="_blank" rel="noopener noreferrer" aria-label="Github">
-              <img class="SocialLinks__img" src="/bond-todo/assets/icon-github-50cbfdd9.svg" alt="github icon" width="24" height="24" />
+              <img class="SocialLinks__img" src="data:image/svg+xml,%3csvg%20width='64'%20height='64'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%3e%3ctitle%3ebackground%3c/title%3e%3crect%20fill='none'%20id='canvas_background'%20height='402'%20width='582'%20y='-1'%20x='-1'/%3e%3c/g%3e%3cg%3e%3ctitle%3eLayer%201%3c/title%3e%3cpath%20id='svg_3'%20fill='%2324292e'%20d='m32,0c-17.673,0%20-32,14.327%20-32,32c0,17.673%2014.327,32%2032,32s32,-14.327%2032,-32c0,-17.673%20-14.327,-32%20-32,-32z'/%3e%3cpath%20id='Cat_3_'%20fill='%23FFFFFF'%20d='m38.592,50.166l-4.84,0l-4.844,0c0,0%200.014,-2.874%200,-4.844c-6.629,1.428%20-8.479,-3.633%20-8.479,-3.633c-1.21,-2.423%20-2.423,-3.633%20-2.423,-3.633c-2.423,-1.438%200,-1.21%200,-1.21c2.423,0%203.633,2.423%203.633,2.423c2.126,3.609%205.908,3.028%207.266,2.423c0,-1.21%200.53,-3.042%201.21,-3.633c-5.29,-0.595%20-9.693,-3.633%20-9.693,-9.689s1.216,-7.266%202.427,-8.479c-0.244,-0.597%20-1.259,-2.805%200.037,-6.056c0,0%202.38,0%204.803,3.633c1.2,-1.2%204.844,-1.21%206.056,-1.21c1.208,0%204.854,0.01%206.054,1.21c2.423,-3.633%204.809,-3.633%204.809,-3.633c1.296,3.251%200.282,5.459%200.037,6.056c1.21,1.21%202.423,2.423%202.423,8.479s-4.397,9.092%20-9.689,9.689c0.682,0.591%201.21,2.675%201.21,3.633l0.003,8.474l0,0z'/%3e%3c/g%3e%3c/svg%3e" alt="github icon" width="24" height="24" />
             </a>
             <a href="https://www.linkedin.com/in/sbondok/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-              <img class="SocialLinks__img" src="/bond-todo/assets/icon-linkedin-8d1b475e.svg" alt="linkedin icon" width="24" height="24" />
+              <img class="SocialLinks__img" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='%23000000'%3e%3cpath%20d='M19%200h-14c-2.761%200-5%202.239-5%205v14c0%202.761%202.239%205%205%205h14c2.762%200%205-2.239%205-5v-14c0-2.761-2.238-5-5-5zm-11%2019h-3v-11h3v11zm-1.5-12.268c-.966%200-1.75-.79-1.75-1.764s.784-1.764%201.75-1.764%201.75.79%201.75%201.764-.783%201.764-1.75%201.764zm13.5%2012.268h-3v-5.604c0-3.368-4-3.113-4%200v5.604h-3v-11h3v1.765c1.396-2.586%207-2.777%207%202.476v6.759z'/%3e%3c/svg%3e" alt="linkedin icon" width="24" height="24" />
             </a>
           </div>
         </header>
 
-        <!-- Glassmorphic Card Container -->
-        <section class="TodoCard">
+        <!-- Glassmorphic Auth Card Container -->
+        <section class="AuthCard" id="auth-card" style="display: none;">
+          <div class="AuthCard__header">
+            <h1 class="AuthCard__title">مرحباً بك في قائمة المهام</h1>
+            <p class="AuthCard__subtitle">سجل دخولك أو أنشئ حساباً لحفظ ومزامنة مهامك</p>
+          </div>
+
+          <div class="AuthTabs">
+            <button class="AuthTabs__btn AuthTabs__btn--active" id="tab-login" type="button">تسجيل الدخول</button>
+            <button class="AuthTabs__btn" id="tab-signup" type="button">إنشاء حساب</button>
+          </div>
+
+          <form class="AuthForm" id="auth-form">
+            <div class="AuthForm__group">
+              <label for="auth-email" class="AuthForm__label">البريد الإلكتروني</label>
+              <input type="email" id="auth-email" class="AuthForm__input" placeholder="name@example.com" required autocomplete="email" />
+            </div>
+
+            <div class="AuthForm__group">
+              <label for="auth-password" class="AuthForm__label">كلمة المرور</label>
+              <input type="password" id="auth-password" class="AuthForm__input" placeholder="••••••••" required autocomplete="current-password" />
+            </div>
+
+            <div class="AuthForm__alert" id="auth-alert" style="display: none;"></div>
+
+            <button class="AuthForm__submit" id="auth-submit-btn" type="submit">دخول</button>
+          </form>
+        </section>
+
+        <!-- Glassmorphic To-Do Card Container -->
+        <section class="TodoCard" id="todo-card" style="display: none;">
           <div class="TodoCard__header">
             <h1 class="TodoCard__title">قائمة المهام الذكية</h1>
             <p class="TodoCard__subtitle">خطط ليومك بكل سهولة وأمان</p>
@@ -87,6 +126,12 @@
                 autocomplete="off"
                 required
               />
+              <input
+                id="task-due-date"
+                class="TaskSearchBar__date"
+                type="datetime-local"
+                title="تاريخ الاستحقاق والتنبيه (اختياري)"
+              />
               <button class="TaskSearchBar__button" type="submit">إضافة</button>
             </form>
           </div>
@@ -103,6 +148,5 @@
         </section>
       </div>
     </main>
-    
   </body>
 </html>
